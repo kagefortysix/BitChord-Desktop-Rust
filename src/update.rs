@@ -29,10 +29,10 @@ use sha2::{Digest, Sha256};
 #[cfg(target_os = "linux")]
 mod appimage;
 
-const LATEST: &str = "https://api.github.com/repos/LoserDenji/Bitchord-Desktop-Revived/releases/latest";
-const ALL_RELEASES: &str = "https://api.github.com/repos/LoserDenji/Bitchord-Desktop-Revived/releases";
-const BY_TAG: &str = "https://api.github.com/repos/LoserDenji/Bitchord-Desktop-Revived/releases/tags/v";
-pub const RELEASES: &str = "https://github.com/LoserDenji/Bitchord-Desktop-Revived/releases";
+const LATEST: &str = "https://api.github.com/repos/kagefortysix/BitChord-Desktop-Rust/releases/latest";
+const ALL_RELEASES: &str = "https://api.github.com/repos/kagefortysix/BitChord-Desktop-Rust/releases";
+const BY_TAG: &str = "https://api.github.com/repos/kagefortysix/BitChord-Desktop-Rust/releases/tags/v";
+pub const RELEASES: &str = "https://github.com/kagefortysix/BitChord-Desktop-Rust/releases";
 
 /// Release notes by version: `None` while fetching or when there are none.
 type Notes = Arc<Mutex<std::collections::HashMap<String, Option<String>>>>;
@@ -64,6 +64,9 @@ pub struct Updater {
 
 /// What a nightly's version has between the base version and its build number.
 const NIGHTLY: &str = "-nightly.";
+
+/// Fork release suffix for BitChord LAN Connect builds (e.g. `2.0.2-connect`, `2.0.2-connect.2`).
+const CONNECT: &str = "-connect";
 
 /// The version this was built as: the release workflow's (`YTM_VERSION`), which for a
 /// nightly is the version it leads up to with its build number
@@ -278,9 +281,13 @@ pub fn newer(a: &str, b: &str) -> bool {
     let nums = |s: &str| s.split('.').map(|p| p.parse::<u64>().unwrap_or(0)).collect::<Vec<_>>();
     let parse = |v: &str| {
         let v = v.trim_start_matches('v');
-        match v.split_once(NIGHTLY) {
-            Some((base, build)) => (nums(base), Some(nums(build))),
-            None => (nums(v), None),
+        if let Some((base, build)) = v.split_once(NIGHTLY) {
+            (nums(base), Some(nums(build)), 0u64)
+        } else if let Some((base, suffix)) = v.split_once(CONNECT) {
+            let rev = suffix.strip_prefix('.').and_then(|s| s.parse::<u64>().ok()).unwrap_or(1);
+            (nums(base), None, rev)
+        } else {
+            (nums(v), None, 0u64)
         }
     };
     let cmp = |a: &[u64], b: &[u64]| {
@@ -291,7 +298,8 @@ pub fn newer(a: &str, b: &str) -> bool {
         Ordering::Equal => match (a.1, b.1) {
             (Some(x), Some(y)) => cmp(&x, &y).is_gt(),
             (None, Some(_)) => true,
-            _ => false,
+            (Some(_), None) => false,
+            (None, None) => a.2 > b.2,
         },
         o => o.is_gt(),
     }
@@ -969,5 +977,18 @@ mod tests {
         assert!(Updater::wanted("v2.0.3-nightly.20261204", "2.0.3-nightly.20261203", true));
         assert!(is_nightly("2.0.3-nightly.20261203"));
         assert!(!is_nightly("2.0.2"));
+    }
+
+    #[test]
+    fn connect_fork_order() {
+        assert!(!newer("v2.0.2-connect", "2.0.2-connect"));
+        assert!(newer("v2.0.2-connect.2", "2.0.2-connect"));
+        assert!(newer("v2.0.2-connect.3", "2.0.2-connect.2"));
+        assert!(!newer("v2.0.2-connect", "2.0.2-connect.2"));
+        assert!(newer("v2.0.3-connect", "2.0.2-connect"));
+        assert!(newer("v2.0.3-connect", "2.0.2-connect.5"));
+        assert!(!newer("v2.0.2-connect", "2.0.3-connect"));
+        assert!(newer("v2.0.3", "2.0.2-connect"));
+        assert!(!newer("v2.0.2", "2.0.2-connect"));
     }
 }
