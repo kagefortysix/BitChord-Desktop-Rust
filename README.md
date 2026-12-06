@@ -25,6 +25,9 @@
 > - **Companion Android APK (required for LAN Connect):** [**kagefortysix/BitChord-Android Releases**](https://github.com/kagefortysix/BitChord-Android/releases/latest) (upstream PR: [kushagrasinghx/BitChord#2003](https://github.com/kushagrasinghx/BitChord/pull/2003))
 > - **Prefer the Kotlin Desktop build?** Official [**Bntagaaa/BitChord-Desktop-Revived**](https://github.com/Bntagaaa/BitChord-Desktop-Revived/releases/latest) (`v1.10.2+` / `v1.10.3`) also includes LAN Connect natively.
 
+> [!IMPORTANT]
+> **Requires the LAN Connect Android APK:** The official upstream Android app from `kushagrasinghx/BitChord` does **not** include LAN Connect yet (PR [#2003](https://github.com/kushagrasinghx/BitChord/pull/2003) is still pending review). To control this PC build from your phone, install the compatible signed Android APK from [**kagefortysix/BitChord-Android Releases**](https://github.com/kagefortysix/BitChord-Android/releases/latest).
+
 > BitChord is an independent, unofficial client. It is not affiliated with, endorsed by, or connected to YouTube, Google, or Apple.
 
 > **BitChord Desktop Revived is a fork of [ytm-rs](https://github.com/grapedjuice/ytm-rs) by [grapedjuice](https://github.com/grapedjuice)** — most of the code it runs, from the playback engine and UI to the jam sync and installers, comes from ytm-rs, and this project wouldn't exist without it. It continues the desktop line of [BitChord-PC-Continued](https://github.com/jackychan4891/BitChord-PC-Continued) by [jackychan4891](https://github.com/jackychan4891), in the style of the [BitChord Android app](https://github.com/kushagrasinghx/BitChord) by kushagrasinghx. See [Acknowledgements](#acknowledgements) for the full credits.
