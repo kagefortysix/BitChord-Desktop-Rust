@@ -23,7 +23,6 @@
 > This is a fork of [**LoserDenji/Bitchord-Desktop-Revived**](https://github.com/LoserDenji/Bitchord-Desktop-Revived) maintained by [@kagefortysix](https://github.com/kagefortysix) with **BitChord LAN Connect** added (upstream PR: [LoserDenji/Bitchord-Desktop-Revived#85](https://github.com/LoserDenji/Bitchord-Desktop-Revived/pull/85)).
 >
 > - **Companion Android APK (required for LAN Connect):** [**kagefortysix/BitChord-Android Releases**](https://github.com/kagefortysix/BitChord-Android/releases/latest) (upstream PR: [kushagrasinghx/BitChord#2003](https://github.com/kushagrasinghx/BitChord/pull/2003))
-> - **Prefer the Kotlin Desktop build?** Official [**Bntagaaa/BitChord-Desktop-Revived**](https://github.com/Bntagaaa/BitChord-Desktop-Revived/releases/latest) (`v1.10.2+` / `v1.10.3`) also includes LAN Connect natively.
 
 > [!IMPORTANT]
 > **Requires the LAN Connect Android APK:** The official upstream Android app from `kushagrasinghx/BitChord` does **not** include LAN Connect yet (PR [#2003](https://github.com/kushagrasinghx/BitChord/pull/2003) is still pending review). To control this PC build from your phone, install the compatible signed Android APK from [**kagefortysix/BitChord-Android Releases**](https://github.com/kagefortysix/BitChord-Android/releases/latest).
