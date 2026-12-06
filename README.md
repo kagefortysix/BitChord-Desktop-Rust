@@ -1,24 +1,29 @@
 <div align="center">
-  <h1>BitChord</h1>
-  <p><strong>A fast, native YouTube Music desktop app — rebuilt in Rust.</strong></p>
+  <h1>BitChord Desktop (Rust · LAN Connect)</h1>
+  <p><strong>A fast, native YouTube Music desktop app rebuilt in Rust — with BitChord LAN Connect for Android remote control.</strong></p>
   <p>Built with egui and rodio. No Electron, no embedded browser player, and light on memory while playing.</p>
 
 <p>
-    <a href="https://github.com/LoserDenji/Bitchord-Desktop-Revived/releases/latest"><img src="https://img.shields.io/github/v/release/LoserDenji/Bitchord-Desktop-Revived?style=flat-square&color=a855f7&labelColor=0d1117" alt="Latest release"></a>
-    <a href="https://github.com/LoserDenji/Bitchord-Desktop-Revived/releases"><img src="https://img.shields.io/github/downloads/LoserDenji/Bitchord-Desktop-Revived/total?style=flat-square&color=a855f7&labelColor=0d1117" alt="Downloads"></a>
+    <a href="https://github.com/kagefortysix/BitChord-Desktop-Rust/releases/latest"><img src="https://img.shields.io/github/v/release/kagefortysix/BitChord-Desktop-Rust?style=flat-square&color=a855f7&labelColor=0d1117" alt="Latest release"></a>
+    <a href="https://github.com/kagefortysix/BitChord-Desktop-Rust/releases"><img src="https://img.shields.io/github/downloads/kagefortysix/BitChord-Desktop-Rust/total?style=flat-square&color=a855f7&labelColor=0d1117" alt="Downloads"></a>
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-333?style=flat-square&labelColor=0d1117" alt="Platforms">
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/LoserDenji/Bitchord-Desktop-Revived?style=flat-square&color=333&labelColor=0d1117" alt="License: GPL-3.0"></a>
-    <a href="https://discord.gg/bn2u89xUeH"><img src="https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=flat-square&labelColor=0d1117&logo=discord&logoColor=white" alt="Discord"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/kagefortysix/BitChord-Desktop-Rust?style=flat-square&color=333&labelColor=0d1117" alt="License: GPL-3.0"></a>
   </p>
-  join my very kool server : https://discord.gg/bn2u89xUeH
 
   <p>
-    <a href="https://github.com/LoserDenji/Bitchord-Desktop-Revived/releases/latest">Download</a> ·
+    <a href="https://github.com/kagefortysix/BitChord-Desktop-Rust/releases/latest">Download</a> ·
+    <a href="#bitchord-lan-connect">LAN Connect</a> ·
     <a href="#features">Features</a> ·
     <a href="#installation">Installation</a> ·
     <a href="#building-from-source">Build from source</a>
   </p>
 </div>
+
+> [!NOTE]
+> This is a fork of [**LoserDenji/Bitchord-Desktop-Revived**](https://github.com/LoserDenji/Bitchord-Desktop-Revived) maintained by [@kagefortysix](https://github.com/kagefortysix) with **BitChord LAN Connect** added (upstream PR: [LoserDenji/Bitchord-Desktop-Revived#85](https://github.com/LoserDenji/Bitchord-Desktop-Revived/pull/85)).
+>
+> - **Companion Android APK (required for LAN Connect):** [**kagefortysix/BitChord-Android Releases**](https://github.com/kagefortysix/BitChord-Android/releases/latest) (upstream PR: [kushagrasinghx/BitChord#2003](https://github.com/kushagrasinghx/BitChord/pull/2003))
+> - **Prefer the Kotlin Desktop build?** Official [**Bntagaaa/BitChord-Desktop-Revived**](https://github.com/Bntagaaa/BitChord-Desktop-Revived/releases/latest) (`v1.10.2+` / `v1.10.3`) also includes LAN Connect natively.
 
 > BitChord is an independent, unofficial client. It is not affiliated with, endorsed by, or connected to YouTube, Google, or Apple.
 
@@ -42,6 +47,15 @@
     <td colspan="2" align="center"><b>Desktop experience</b> — native UI, fast playback, and quality controls</td>
   </tr>
 </table>
+
+## <a id="bitchord-lan-connect"></a>BitChord LAN Connect
+
+Control playback on this PC directly from **BitChord Android** over your local Wi-Fi or private VPN (such as Tailscale). Audio stays 100% local on PC while your phone acts as a real-time remote:
+
+- **Automatic Wi-Fi discovery (mDNS)** (`_bitchord-connect._tcp.local.`, port `17420`) + **QR code**, **`bitchord-connect://pair?...` link**, and **manual IP / Tailscale** pairing.
+- **Custom persistent 4–6 digit PIN** (saved across restarts) with per-IP brute-force rate limiting and 1-click paired device revocation.
+- **Full playback & queue sync** — Play/Pause, Next/Previous, Seek, Volume, Shuffle, Repeat, Queue handoff, and safe `windowRev` Up Next edits.
+- **Where to find it:** `Settings → Account → Connect (LAN Remote)`, **Play On** menu on the player bar, or Command Palette (`Ctrl+K`).
 
 ## Features
 
@@ -68,7 +82,7 @@
 
 ## Installation
 
-Download the latest build from [Releases](https://github.com/LoserDenji/Bitchord-Desktop-Revived/releases/latest).
+Download the latest LAN Connect build from this fork's [Releases](https://github.com/kagefortysix/BitChord-Desktop-Rust/releases/latest) (or upstream without LAN Connect at [LoserDenji/Bitchord-Desktop-Revived](https://github.com/LoserDenji/Bitchord-Desktop-Revived/releases/latest)).
 
 - **Windows** — download the Windows release asset (`bitchord-setup-<version>.exe`, or `-arm64` on ARM, or `bitchord-portable-<version>.zip`), extract/install it, and run `bitchord.exe`.
 
@@ -115,8 +129,8 @@ On builds that download their own updates, select **Restart to update** to insta
 You need the [Rust toolchain](https://rustup.rs/).
 
 ```sh
-git clone https://github.com/LoserDenji/Bitchord-Desktop-Revived.git
-cd Bitchord-Desktop-Revived
+git clone https://github.com/kagefortysix/BitChord-Desktop-Rust.git
+cd BitChord-Desktop-Rust
 cargo build --release
 ```
 
