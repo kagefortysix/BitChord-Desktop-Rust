@@ -20,6 +20,15 @@
   </p>
 </div>
 
+> [!NOTE]
+> **Merged Upstream — Likely No Further Updates:** This is a fork of [**LoserDenji/Bitchord-Desktop-Revived**](https://github.com/LoserDenji/Bitchord-Desktop-Revived) maintained by [@kagefortysix](https://github.com/kagefortysix) originally created for **BitChord LAN Connect** ([PR #85](https://github.com/LoserDenji/Bitchord-Desktop-Revived/pull/85)).
+>
+> - **Merged Upstream ✅:** LAN Connect has been merged into [**LoserDenji/Bitchord-Desktop-Revived**](https://github.com/LoserDenji/Bitchord-Desktop-Revived/releases) (`v2.0.3-nightly.20261207+` / upcoming `v2.0.3`). Because the feature is now officially in the main repository, **this fork will likely not publish further releases** — please switch to the upstream repository for the latest builds and auto-updates.
+> - **Companion Android APK (required for LAN Connect):** [**kagefortysix/BitChord-Android Releases**](https://github.com/kagefortysix/BitChord-Android/releases/latest) (upstream Android PR: [kushagrasinghx/BitChord#2003](https://github.com/kushagrasinghx/BitChord/pull/2003))
+
+> [!IMPORTANT]
+> **Requires the LAN Connect Android APK:** The official upstream Android app from `kushagrasinghx/BitChord` does **not** include LAN Connect yet (PR [#2003](https://github.com/kushagrasinghx/BitChord/pull/2003) is still pending review). To control BitChord Desktop from your phone, install the compatible signed Android APK from [**kagefortysix/BitChord-Android Releases**](https://github.com/kagefortysix/BitChord-Android/releases/latest).
+
 > BitChord is an independent, unofficial client. It is not affiliated with, endorsed by, or connected to YouTube, Google, or Apple.
 
 > **BitChord Desktop Revived is a fork of [ytm-rs](https://github.com/grapedjuice/ytm-rs) by [grapedjuice](https://github.com/grapedjuice)** — most of the code it runs, from the playback engine and UI to the jam sync and installers, comes from ytm-rs, and this project wouldn't exist without it. It continues the desktop line of [BitChord-PC-Continued](https://github.com/jackychan4891/BitChord-PC-Continued) by [jackychan4891](https://github.com/jackychan4891), in the style of the [BitChord Android app](https://github.com/kushagrasinghx/BitChord) by kushagrasinghx. See [Acknowledgements](#acknowledgements) for the full credits.
